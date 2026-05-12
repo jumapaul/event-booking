@@ -1,0 +1,34 @@
+scalar LocalDate
+scalar LocalTime
+scalar LocalDateTime
+type Event{
+    id: ID
+    eventName: String
+    eventLocation: String
+    eventDate: LocalDate
+    fromTime: LocalTime
+    endTime: LocalTime
+    numberOfTickets: Int
+    bookedTickets: Int
+    createdAt: LocalDateTime
+    tickets: [Ticket]
+}
+type Query{
+    getAllEvents: [Event]
+    getEventById(id: Int): Event
+}
+
+input EventRequest{
+    eventName: String
+    eventLocation: String
+    eventDate: LocalDate
+    fromTime: LocalTime
+    endTime: LocalTime
+    numberOfTickets: Int
+}
+
+type Mutation{
+    createEvent(request: EventRequest): Event
+    updateEventLocation(location: String, id: Int): Event
+    deleteEventById(id: Int): String
+}

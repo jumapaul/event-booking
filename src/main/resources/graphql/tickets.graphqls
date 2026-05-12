@@ -1,0 +1,22 @@
+type Ticket{
+    id: ID
+    name: String
+    ticketNumber: Int
+    createdAt: LocalDateTime
+    event: Event
+
+}
+
+input TicketRequest{
+    name: String
+    eventId: Int
+}
+
+extend type Query{
+    getAllEventTickets(eventId: Int): [Ticket]
+    getTicketById(id: Int): Ticket
+}
+
+extend type Mutation {
+    bookEvent(request: TicketRequest): Ticket
+}

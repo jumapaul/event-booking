@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: event-configmap
+data:
+  database_name: "events"
+  database_url: "jdbc:mysql://mysql-service:3306/events"

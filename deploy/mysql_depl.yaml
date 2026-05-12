@@ -1,0 +1,50 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mysql-deployment
+  labels:
+    app: mysqldb
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: mysqldb
+  template:
+    metadata:
+      labels:
+        app: mysqldb
+    spec:
+      containers:
+        - name: mysqldb
+          image: mysql
+          ports:
+            - containerPort: 3306
+          env:
+#            - name: MYSQL_USER
+#              valueFrom:
+#                secretKeyRef:
+#                  name: event-secret
+#                  key: mysql-username
+            - name: MYSQL_ROOT_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: event-secret
+                  key: mysql-password
+            - name: MYSQL_DATABASE
+              valueFrom:
+                configMapKeyRef:
+                  name: event-configmap
+                  key: database_name
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: mysql-service
+spec:
+  selector:
+    app: mysqldb #Deployment label. TO connect to Pod through label
+  ports:
+    - protocol: TCP
+      port: 3306
+      targetPort: 3306
